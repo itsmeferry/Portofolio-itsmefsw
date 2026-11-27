@@ -1,6 +1,6 @@
 # Portofolio — Ferry Surya Windy (`@itsmefsw`)
 
-Portofolio pribadi resmi **Ferry Surya Windy** — **Cryptocurrency Trader**, **Content Creator (`@itsmefsw`)**, **Founder CHVerse Official** (sebelumnya CryptoHunters), serta **Android, Apple (iOS/macOS) & Web3 App Builder**.
+Portofolio pribadi resmi **Ferry Surya Windy** — **Cryptocurrency Trader**, **Content Creator (`@itsmefsw`)**, **Founder CHVerse Official** (ex-CryptoHunters), serta **Android, Apple (iOS/macOS) & Web3 App Builder**.
 
 Dibangun dengan pendekatan desain **Android 17 Material You (Material 3 Expressive)**, palet warna tonal dinamis, dukungan dwibahasa otomatis (`ID` / `EN`), dan arsip rekam jejak terverifikasi.
 
