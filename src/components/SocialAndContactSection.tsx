@@ -112,13 +112,8 @@ export const SocialAndContactSection: React.FC<SocialAndContactSectionProps> = (
     setTimeout(() => setFormSent(null), 3500);
   };
 
-  const handleWhatsAppDirect = () => {
-    window.open(buildWhatsAppHref(senderMessage, senderName), '_blank', 'noopener,noreferrer');
-    setFormSent(
-      lang === 'id'
-        ? 'Membuka WhatsApp dengan pesan otomatis siap kirim...'
-        : 'Opening WhatsApp with your pre-filled message...'
-    );
+  const notifyLaunch = (msgId: string, msgEn: string) => {
+    setFormSent(lang === 'id' ? msgId : msgEn);
     setTimeout(() => setFormSent(null), 3500);
   };
 
@@ -284,24 +279,13 @@ export const SocialAndContactSection: React.FC<SocialAndContactSectionProps> = (
                     {PROFILE_DATA.email}
                   </span>
                 </a>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('email', PROFILE_DATA.email)}
-                    aria-label={lang === 'id' ? 'Salin email' : 'Copy email'}
-                    title={lang === 'id' ? 'Salin email' : 'Copy email'}
-                    className="w-9 h-9 rounded-xl bg-[var(--md-surface)]/75 text-[var(--md-on-surface)] flex items-center justify-center cursor-pointer hover:bg-[var(--md-surface)] md-transition"
-                  >
-                    {copiedId === 'email' ? <Check className="w-3.5 h-3.5 text-[var(--md-primary)]" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                  <a
-                    href={buildMailtoHref()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
-                  >
-                    <span>{lang === 'id' ? 'Kirim Email' : 'Email'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+                <a
+                  href={buildMailtoHref()}
+                  className="inline-flex items-center justify-center gap-2 min-w-[116px] px-4 py-2 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span>Email</span>
+                </a>
               </div>
 
               {/* Direct WhatsApp Link with Pre-Filled Text */}
@@ -317,26 +301,15 @@ export const SocialAndContactSection: React.FC<SocialAndContactSectionProps> = (
                     {PROFILE_DATA.phonePrimary}
                   </span>
                 </a>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('phone', PROFILE_DATA.phonePrimary)}
-                    aria-label={lang === 'id' ? 'Salin nomor WhatsApp' : 'Copy WhatsApp number'}
-                    title={lang === 'id' ? 'Salin nomor' : 'Copy number'}
-                    className="w-9 h-9 rounded-xl bg-[var(--md-surface)]/75 text-[var(--md-on-surface)] flex items-center justify-center cursor-pointer hover:bg-[var(--md-surface)] md-transition"
-                  >
-                    {copiedId === 'phone' ? <Check className="w-3.5 h-3.5 text-[var(--md-primary)]" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                  <a
-                    href={buildWhatsAppHref()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
+                <a
+                  href={buildWhatsAppHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-w-[116px] px-4 py-2 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
               </div>
 
               {/* Direct Telegram DM Link */}
@@ -356,10 +329,10 @@ export const SocialAndContactSection: React.FC<SocialAndContactSectionProps> = (
                   href={buildTelegramHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--md-surface)]/80 hover:bg-[var(--md-surface)] text-[var(--md-on-surface)] text-xs font-semibold whitespace-nowrap shrink-0 md-transition"
+                  className="inline-flex items-center justify-center gap-2 min-w-[116px] px-4 py-2 rounded-xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
                 >
-                  <span>Telegram DM</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <Send className="w-3.5 h-3.5 shrink-0" />
+                  <span>Telegram</span>
                 </a>
               </div>
 
@@ -457,14 +430,36 @@ export const SocialAndContactSection: React.FC<SocialAndContactSectionProps> = (
               )}
 
               <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleWhatsAppDirect}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--md-surface-container)] hover:bg-[var(--md-surface-high)] text-[var(--md-on-surface)] text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer md-transition"
+                <a
+                  href={buildTelegramHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    notifyLaunch(
+                      'Membuka Telegram DM dengan pesan siap kirim...',
+                      'Opening Telegram DM with your pre-filled message...'
+                    )
+                  }
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[var(--md-surface-container)] hover:bg-[var(--md-surface-high)] text-[var(--md-on-surface)] text-sm font-semibold whitespace-nowrap shrink-0 md-transition"
+                >
+                  <Send className="w-4 h-4 text-[var(--md-primary)]" />
+                  <span>Telegram</span>
+                </a>
+                <a
+                  href={buildWhatsAppHref(senderMessage, senderName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    notifyLaunch(
+                      'Membuka WhatsApp dengan pesan otomatis siap kirim...',
+                      'Opening WhatsApp with your pre-filled message...'
+                    )
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--md-surface-container)] hover:bg-[var(--md-surface-high)] text-[var(--md-on-surface)] text-sm font-semibold whitespace-nowrap shrink-0 md-transition"
                 >
                   <MessageCircle className="w-4 h-4 text-[var(--md-primary)]" />
                   <span>{lang === 'id' ? 'Chat WhatsApp' : 'Send via WhatsApp'}</span>
-                </button>
+                </a>
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-95 md-transition"

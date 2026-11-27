@@ -2,6 +2,26 @@
 
 Seluruh perubahan penting pada repositori **Portofolio-itsmefsw** dicatat pada dokumen ini.
 
+## [1.6.0] - 2026-11-27
+
+### Added
+- Menyelaraskan identitas visual portofolio dengan paket ikon **itsmefsw — F Launcher Icon Pack** (logo huruf **F** tunggal thin rounded, warna **Emerald · Mint `#B8F5E2` · Turquoise**, latar *soft gradient translucent*, dan finishing **Material You 3D**).
+- Menjadikan palet **Emerald Mint** sebagai tema default portofolio beserta efek pencahayaan lembut `.md-glass-3d` dan latar `.md-ambient-canvas`.
+- Memasang ikon launcher resmi sebagai favicon, apple-touch-icon, monogram header, dan header modal CV.
+- Menambahkan panel interaktif **itsmefsw — F Launcher Icon Pack** pada bagian *App Builder* untuk meninjau lapisan `Master 3D (1024×1024)`, `Round`, dan `Adaptive Foreground PNG + #B8F5E2`.
+
+## [1.5.0] - 2026-11-27
+
+### Added
+- Memperbarui modal **Ringkasan CV / CV Summary** dengan riwayat pengalaman kerja lengkap (`9` pengalaman kerja + `13` mitra exchange), pendidikan formal, sertifikasi, serta tombol unduh langsung **CV Web3 & Crypto (PDF)** dan **Daftar Riwayat Hidup (PDF)** dari dokumen terlampir.
+- Menambahkan navigasi cepat mobile (`Fokus`, `Pengalaman`, `Event AMA`, `Konten`, `Keahlian & App`, `Kontak`) di bawah bar pengaturan Material You agar pengguna mobile dapat berpindah bagian dengan cepat.
+- Menambahkan akun **Medium (`@fsurya1992`)** dari CV serta skill **Team Communication & Cross-Partner Coordination (80%)** dari profil LinkedIn.
+- Menambahkan tombol **Telegram DM** langsung di formulir pesan cepat beserta tautan WhatsApp berbasis anchor (`<a>`) yang aman di preview iframe.
+
+### Fixed
+- Memperbaiki `@media print` agar modal Ringkasan CV tercetak penuh tanpa terpotong batas tinggi layar (`max-h-[88vh]`).
+- Menyesuaikan ukuran & posisi tombol melayang *Back to Top* di layar mobile serta menambahkan favicon SVG bawaan di `index.html`.
+
 ## [1.4.0] - 2026-11-27
 
 ### Added

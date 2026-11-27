@@ -36,10 +36,11 @@ import { ExperienceDetailModal, ModalSelection } from './components/ExperienceDe
 import { SocialBrandIcon } from './components/BrandIcons';
 import { ExchangeOfficialLogo } from './components/ExchangeLogos';
 import { MaterialDivider } from './components/MaterialDivider';
+import { AppSkeleton } from './components/AppSkeleton';
 
 const SEED_OPTIONS: { id: MaterialSeed; label: string; swatch: string }[] = [
+  { id: 'emerald', label: 'Emerald Mint', swatch: '#007965' },
   { id: 'cobalt', label: 'Cobalt', swatch: '#1453D1' },
-  { id: 'emerald', label: 'Emerald', swatch: '#0B6E4F' },
   { id: 'amber', label: 'Amber', swatch: '#9A5B00' },
 ];
 
@@ -54,13 +55,15 @@ const detectBrowserLang = (): Lang => {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(detectBrowserLang);
-  const [seed, setSeed] = useState<MaterialSeed>('cobalt');
+  const [seed, setSeed] = useState<MaterialSeed>('emerald');
   const [isDark, setIsDark] = useState<boolean>(false);
   const [modalSelection, setModalSelection] = useState<ModalSelection>(null);
   const [photoError, setPhotoError] = useState<boolean>(false);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const [pinnedSkill, setPinnedSkill] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const [selectedCollaborationTopic, setSelectedCollaborationTopic] = useState<string | undefined>(
     undefined
   );
@@ -73,13 +76,55 @@ export default function App() {
   };
 
   useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 500);
+    let active = true;
+    const minDelay = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 420);
+    });
+    const fontsReady =
+      typeof document !== 'undefined' && 'fonts' in document
+        ? document.fonts.ready.catch(() => undefined)
+        : Promise.resolve();
+    const fallbackTimeout = window.setTimeout(() => {
+      if (active) setIsInitializing(false);
+    }, 900);
+
+    Promise.all([minDelay, fontsReady]).then(() => {
+      window.clearTimeout(fallbackTimeout);
+      if (active) setIsInitializing(false);
+    });
+
+    return () => {
+      active = false;
+      window.clearTimeout(fallbackTimeout);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setShowBackToTop(scrollY > 500);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      setScrollProgress(ratio);
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [isInitializing]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -94,16 +139,46 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--md-surface)] text-[var(--md-on-surface)] md-transition">
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[var(--md-surface)]/92 backdrop-blur-md border-b border-[var(--md-outline-subtle)]">
+      <AnimatePresence mode="wait">
+        {isInitializing ? (
+          <AppSkeleton key="skeleton" />
+        ) : (
+          <motion.div
+            key="app-content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="min-h-screen bg-[var(--md-surface)] md-ambient-canvas text-[var(--md-on-surface)] md-transition"
+          >
+            {/* Fixed Top Primary Scroll Progress Bar */}
+            <div
+              role="progressbar"
+              aria-label={lang === 'id' ? 'Progres gulir halaman' : 'Page scroll progress'}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(scrollProgress * 100)}
+              className="no-print fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
+            >
+              <div
+                className="h-full w-full bg-[var(--md-primary)] origin-left transition-transform duration-75 ease-out"
+                style={{ transform: `scaleX(${scrollProgress})` }}
+              />
+            </div>
+
+            {/* Strict 3-Zone Top Bar Contract */}
+            <header className="sticky top-0 z-40 bg-[var(--md-surface)]/85 backdrop-blur-md border-b border-[var(--md-outline-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Single-line Brand Wordmark with Official Thin-F Logo */}
           <a
             href="#top"
-            className="text-lg font-display font-bold tracking-tight whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 text-lg font-display font-bold tracking-tight whitespace-nowrap shrink-0"
           >
-            Ferry Surya Windy
+            <img
+              src="/assets/brand/itsmefsw_F_launcher_master.png"
+              alt="Ferry Surya Windy Monogram F"
+              className="w-8 h-8 rounded-[10px] object-cover shadow-xs shrink-0"
+            />
+            <span>Ferry Surya Windy</span>
           </a>
 
           {/* Zone 2: 5 Single-Line Navigation Links */}
@@ -225,9 +300,32 @@ export default function App() {
             </div>
           </div>
 
+          {/* Mobile Section Quick-Jump Strip (keeps sticky header strictly 3-zone) */}
+          <nav
+            aria-label={lang === 'id' ? 'Navigasi cepat mobile' : 'Mobile quick navigation'}
+            className="md:hidden flex items-center gap-2 overflow-x-auto pb-5 -mx-1 px-1"
+          >
+            {[
+              { href: '#fokus', idLabel: 'Fokus', enLabel: 'Focus' },
+              { href: '#pengalaman', idLabel: 'Pengalaman', enLabel: 'Experience' },
+              { href: '#events', idLabel: 'Event AMA', enLabel: 'Events' },
+              { href: '#konten', idLabel: 'Konten', enLabel: 'Media' },
+              { href: '#keahlian', idLabel: 'Keahlian & App', enLabel: 'Skills & Apps' },
+              { href: '#kontak', idLabel: 'Kontak', enLabel: 'Contact' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-3.5 py-2 rounded-2xl bg-[var(--md-surface-low)] hover:bg-[var(--md-surface-container)] text-xs font-semibold text-[var(--md-on-surface)] whitespace-nowrap shrink-0 md-transition"
+              >
+                {lang === 'id' ? item.idLabel : item.enLabel}
+              </a>
+            ))}
+          </nav>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Hero Left Column */}
-            <div className="lg:col-span-7 rounded-[32px] bg-[var(--md-surface-low)] p-7 sm:p-10 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-7 rounded-[32px] bg-[var(--md-surface-low)]/90 backdrop-blur-sm md-glass-3d p-7 sm:p-10 flex flex-col justify-between gap-8">
               <div className="space-y-5">
                 <p className="text-sm font-semibold text-[var(--md-primary)]">
                   {lang === 'id'
@@ -310,9 +408,9 @@ export default function App() {
               </div>
             </div>
 
-            {/* Hero Right Column: Real Uploaded Portrait in Material You Frame */}
-            <div className="lg:col-span-5 rounded-[32px] bg-[var(--md-primary-container)] p-4 sm:p-5 flex flex-col justify-between gap-4">
-              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] rounded-[24px] overflow-hidden bg-[#0E41A6]">
+            {/* Hero Right Column: Real Uploaded Portrait in Material You 3D Frame */}
+            <div className="lg:col-span-5 rounded-[32px] bg-[var(--md-primary-container)] md-glass-3d p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] rounded-[24px] overflow-hidden bg-[var(--md-surface-high)]">
                 {!photoError ? (
                   <img
                     src={PROFILE_DATA.photoUrl}
@@ -467,28 +565,56 @@ export default function App() {
         <SocialAndContactSection lang={lang} selectedTopic={selectedCollaborationTopic} />
       </main>
 
-      <footer className="border-t border-[var(--md-outline-subtle)] py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--md-on-surface-variant)]">
-          <p>
-            © {new Date().getFullYear()} {PROFILE_DATA.fullName} · Karawaci, Tangerang, Indonesia
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <a href={PROFILE_DATA.personalLink3Url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--md-on-surface)]">
-              link3.to/itsmeferry
-            </a>
-            <a href={PROFILE_DATA.chverseLink3Url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--md-on-surface)]">
-              link3.to/chverse
-            </a>
-            <a href={PROFILE_DATA.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--md-on-surface)]">
-              LinkedIn
-            </a>
-            <button
-              type="button"
-              onClick={() => setModalSelection({ type: 'cv' })}
-              className="hover:text-[var(--md-on-surface)] cursor-pointer font-medium"
+      <footer className="border-t border-[var(--md-outline-subtle)] pt-10 pb-20 sm:pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-4 text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="font-normal text-[var(--md-on-surface-variant)]">
+              © {new Date().getFullYear()} {PROFILE_DATA.fullName}. All rights reserved. · Karawaci, Tangerang, Indonesia
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href={PROFILE_DATA.personalLink3Url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--md-on-surface-variant)] footer-link-fade"
+              >
+                link3.to/itsmeferry
+              </a>
+              <a
+                href={PROFILE_DATA.chverseLink3Url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--md-on-surface-variant)] footer-link-fade"
+              >
+                link3.to/chverse
+              </a>
+              <a
+                href={PROFILE_DATA.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--md-on-surface-variant)] footer-link-fade"
+              >
+                LinkedIn
+              </a>
+              <button
+                type="button"
+                onClick={() => setModalSelection({ type: 'cv' })}
+                className="font-medium text-[var(--md-on-surface-variant)] cursor-pointer footer-link-fade"
+              >
+                {lang === 'id' ? 'Cetak Ringkasan CV' : 'Print CV Summary'}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex justify-end pt-1 border-t border-[var(--md-outline-subtle)]/50">
+            <a
+              href={PROFILE_DATA.brandIconPackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-normal text-[var(--md-on-surface-variant)] footer-link-fade"
             >
-              {lang === 'id' ? 'Cetak Ringkasan CV' : 'Print CV Summary'}
-            </button>
+              F Launcher Icon Pack
+            </a>
           </div>
         </div>
       </footer>
@@ -513,13 +639,15 @@ export default function App() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
             title={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
-            className="no-print fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-lg flex items-center justify-center cursor-pointer"
+            className="no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--md-primary)]/95 backdrop-blur-xs text-[var(--md-on-primary)] shadow-lg flex items-center justify-center cursor-pointer"
           >
-            <ArrowUp className="w-5 h-5" />
+            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.button>
         )}
       </AnimatePresence>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

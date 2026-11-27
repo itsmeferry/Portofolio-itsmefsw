@@ -92,7 +92,6 @@ export const PROFILE_DATA = {
   email: 'fsurya1992@gmail.com',
   emailSecondary: 'fsurya.windy@gmail.com',
   phonePrimary: '+62 815-8663-2947',
-  phoneSecondary: '+62 812-9735-7169',
   whatsappNumber: '6281586632947',
   telegramPersonalUrl: 'https://t.me/FerrySurya',
   githubUrl: 'https://github.com/itsmeferry',
@@ -103,6 +102,9 @@ export const PROFILE_DATA = {
   chverseLink3Url: 'https://link3.to/chverse',
   chverseWebsiteUrl: 'https://chverse.id',
   binanceFeedUrl: 'https://www.binance.me/id/feed/profile/36048770',
+  cvCryptoPdfUrl: '/assets/aistudio/CV_Ferry_Surya_Windy_03999483.pdf',
+  cvFormalPdfUrl: '/assets/aistudio/-Ferry-_Daftar_Riwayat_Hidup.doc_5c58f1da.pdf',
+  brandIconPackUrl: 'https://drive.google.com/file/d/1si3qua503pQEmnI4aPsdaWXmYJS_lijV/view?usp=drivesdk',
   valuesId:
     'Profesional Business Development di Web3 & blockchain, Trader Cryptocurrency, dan Content Creator dengan rekam jejak membangun kemitraan exchange, komunitas, dan ekspansi pasar.',
   valuesEn:
@@ -1004,6 +1006,17 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     roleEn: 'Career Profile & Work History',
   },
   {
+    id: 'medium',
+    platform: 'Medium',
+    handle: '@fsurya1992',
+    displayLabel: '@fsurya1992',
+    url: 'https://medium.com/@fsurya1992',
+    brandColor: '#18181B',
+    category: 'social',
+    roleId: 'Artikel & Catatan Riset Kripto',
+    roleEn: 'Crypto Articles & Research Notes',
+  },
+  {
     id: 'personal-link3',
     platform: 'Link3 Personal',
     handle: 'link3.to/itsmeferry',
@@ -1096,6 +1109,7 @@ export const EDUCATION_AND_CERTS = {
     'AMA Project Promotion & Hosting',
     'Indonesian – English Translator (Active)',
     'Project Management & Multi-Project Execution',
+    'Team Communication & Cross-Partner Coordination (80%)',
   ],
   skillsAppBuilder: [
     'Android & Apple (iOS/macOS) App Development',
@@ -1129,6 +1143,13 @@ export const SKILL_EXPERIENCE_MAP: Record<string, string[]> = {
   'YouTube & TikTok Content Creator': ['chverse', 'mediakrypto', 'pintu', 'bittime', 'tokenomy'],
   'Financial Market Technical Analysis (85%)': ['pt-cfund', 'chverse', 'binance', 'bybit', 'okx', 'tokenomy'],
   'Project Management & Multi-Project Execution': ['visionet-leader', 'chverse', 'bullets-finance'],
+  'Team Communication & Cross-Partner Coordination (80%)': [
+    'chverse',
+    'bybit-ambassador',
+    'visionet-leader',
+    'lbank',
+    'reku',
+  ],
   'Community Manager & Forum Builder (CHVerse)': [
     'chverse',
     'bullets-finance',
