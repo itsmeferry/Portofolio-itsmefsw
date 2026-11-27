@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+:root[data-seed="cobalt"] {
+  --md-surface: #f8f9fc;
+  --md-surface-low: #f1f4fa;
+  --md-surface-container: #eaeef7;
+  --md-surface-high: #e2e8f3;
+  --md-on-surface: #121722;
+  --md-on-surface-variant: #4a5366;
+  --md-outline: #d1d9e8;
+  --md-outline-subtle: rgba(18, 23, 34, 0.08);
+  --md-primary: #1453d1;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #dbe5ff;
+  --md-on-primary-container: #072973;
+  --md-secondary-container: #e3e9f6;
+  --md-on-secondary-container: #1f2b42;
+  --md-tertiary: #0b6e4f;
+  --md-tertiary-container: #d2f3e6;
+  --md-on-tertiary-container: #043827;
+}
+
+:root[data-seed="emerald"] {
+  --md-surface: #f7faf8;
+  --md-surface-low: #eff5f1;
+  --md-surface-container: #e6efe9;
+  --md-surface-high: #dce8e1;
+  --md-on-surface: #111b15;
+  --md-on-surface-variant: #46574c;
+  --md-outline: #ccdbd1;
+  --md-outline-subtle: rgba(17, 27, 21, 0.08);
+  --md-primary: #0b6e4f;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #cef2e3;
+  --md-on-primary-container: #033b28;
+  --md-secondary-container: #e1ece5;
+  --md-on-secondary-container: #1b3125;
+  --md-tertiary: #1453d1;
+  --md-tertiary-container: #dbe5ff;
+  --md-on-tertiary-container: #072973;
+}
+
+:root[data-seed="amber"] {
+  --md-surface: #fbf9f6;
+  --md-surface-low: #f5f1ea;
+  --md-surface-container: #eee8dd;
+  --md-surface-high: #e6dfd1;
+  --md-on-surface: #1c1812;
+  --md-on-surface-variant: #5b5245;
+  --md-outline: #ddd4c3;
+  --md-outline-subtle: rgba(28, 24, 18, 0.08);
+  --md-primary: #9a5b00;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffe4bd;
+  --md-on-primary-container: #4c2a00;
+  --md-secondary-container: #efe7d8;
+  --md-on-secondary-container: #352c1e;
+  --md-tertiary: #1453d1;
+  --md-tertiary-container: #dbe5ff;
+  --md-on-tertiary-container: #072973;
+}
+
+.dark,
+.dark[data-seed="cobalt"] {
+  --md-surface: #0d1118;
+  --md-surface-low: #141923;
+  --md-surface-container: #1a212e;
+  --md-surface-high: #222b3b;
+  --md-on-surface: #eef2fa;
+  --md-on-surface-variant: #a6b1c6;
+  --md-outline: #2b3548;
+  --md-outline-subtle: rgba(238, 242, 250, 0.09);
+  --md-primary: #7ba7ff;
+  --md-on-primary: #06215c;
+  --md-primary-container: #153985;
+  --md-on-primary-container: #dce6ff;
+  --md-secondary-container: #242e40;
+  --md-on-secondary-container: #d8e1f2;
+  --md-tertiary: #5cd6ac;
+  --md-tertiary-container: #0d4a36;
+  --md-on-tertiary-container: #c9f7e5;
+}
+
+.dark[data-seed="emerald"] {
+  --md-surface: #0c130f;
+  --md-surface-low: #131c17;
+  --md-surface-container: #19251e;
+  --md-surface-high: #213028;
+  --md-on-surface: #ebf4ee;
+  --md-on-surface-variant: #a1b5a8;
+  --md-outline: #2a3b31;
+  --md-outline-subtle: rgba(235, 244, 238, 0.09);
+  --md-primary: #5cd6ac;
+  --md-on-primary: #033322;
+  --md-primary-container: #0f4e38;
+  --md-on-primary-container: #cef7e6;
+  --md-secondary-container: #213128;
+  --md-on-secondary-container: #d2e4d8;
+  --md-tertiary: #7ba7ff;
+  --md-tertiary-container: #153985;
+  --md-on-tertiary-container: #dce6ff;
+}
+
+.dark[data-seed="amber"] {
+  --md-surface: #14110d;
+  --md-surface-low: #1d1812;
+  --md-surface-container: #262018;
+  --md-surface-high: #31291f;
+  --md-on-surface: #f5efe6;
+  --md-on-surface-variant: #b8ac9b;
+  --md-outline: #3c3327;
+  --md-outline-subtle: rgba(245, 239, 230, 0.09);
+  --md-primary: #f2b749;
+  --md-on-primary: #3b2200;
+  --md-primary-container: #633d00;
+  --md-on-primary-container: #ffe4bd;
+  --md-secondary-container: #332a1e;
+  --md-on-secondary-container: #eadfce;
+  --md-tertiary: #7ba7ff;
+  --md-tertiary-container: #153985;
+  --md-on-tertiary-container: #dce6ff;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Material You expressive motion */
+.md-transition {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-transition {
+    transition-duration: 0ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
