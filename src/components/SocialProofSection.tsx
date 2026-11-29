@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Quote } from 'lucide-react';
 import { Lang, PARTNER_ENDORSEMENTS } from '../data/portfolioData';
-import { ExchangeOfficialLogo } from './ExchangeLogos';
+import { ExchangeOfficialLogo } from './BrandIcons';
 
 interface SocialProofSectionProps {
   lang: Lang;

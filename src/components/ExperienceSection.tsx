@@ -6,7 +6,7 @@ import {
   Lang,
   PROFILE_DATA,
 } from '../data/portfolioData';
-import { CorporateOfficialLogo, ExchangeOfficialLogo } from './ExchangeLogos';
+import { CorporateOfficialLogo, ExchangeOfficialLogo } from './BrandIcons';
 import { ModalSelection } from './ExperienceDetailModal';
 
 interface ExperienceSectionProps {
@@ -166,13 +166,20 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
       {/* Corporate, Exchange Security (BEI), Media & IT Career Timeline */}
       {(filter === 'all' || filter === 'corporate') && (
-        <div>
-          <div className="flex items-baseline justify-between gap-4 mb-6">
-            <h3 className="text-xl font-bold tracking-tight">
-              {lang === 'id'
-                ? 'Pengalaman Kerja (Sinkronisasi LinkedIn & CV)'
-                : 'Work Experience (Synced with LinkedIn & CV)'}
-            </h3>
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold tracking-tight">
+                {lang === 'id'
+                  ? 'Pengalaman Kerja (Sinkronisasi LinkedIn & CV)'
+                  : 'Work Experience (Synced with LinkedIn & CV)'}
+              </h3>
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-1">
+                {lang === 'id'
+                  ? 'Dipisahkan antara posisi Crypto/Exchange/Web3 dan karier IT & korporasi'
+                  : 'Grouped across Crypto/Exchange/Web3 leadership and Corporate/IT roles'}
+              </p>
+            </div>
             <a
               href={PROFILE_DATA.linkedinUrl}
               target="_blank"
@@ -184,42 +191,65 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CORPORATE_EXPERIENCE.map((job) => {
-              const isHighlighted = highlightedIds.includes(job.id);
-              return (
-                <button
-                  key={job.id}
-                  type="button"
-                  onClick={() => onSelect({ type: 'corporate', item: job })}
-                  className={`text-left group rounded-[24px] p-6 flex items-start gap-4 cursor-pointer md-transition ${
-                    hasHighlight
-                      ? isHighlighted
-                        ? 'bg-[var(--md-primary-container)]/55 ring-2 ring-[var(--md-primary)]'
-                        : 'bg-[var(--md-surface-low)] opacity-45 hover:opacity-100'
-                      : 'bg-[var(--md-surface-low)] hover:bg-[var(--md-surface-container)]'
-                  }`}
-                >
-                  <CorporateOfficialLogo logoKey={job.logoKey} className="w-12 h-12 shrink-0 mt-0.5" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-mono-num text-[var(--md-on-surface-variant)] truncate">
-                        {job.period} · {job.location}
-                      </p>
-                      <ArrowUpRight className="w-4 h-4 text-[var(--md-on-surface-variant)] opacity-60 group-hover:opacity-100 shrink-0 md-transition" />
-                    </div>
-                    <h4 className="text-lg font-bold tracking-tight mt-1">{job.company}</h4>
-                    <p className="text-sm font-semibold text-[var(--md-primary)] mt-0.5">
-                      {lang === 'id' ? job.roleId : job.roleEn}
-                    </p>
-                    <p className="text-sm text-[var(--md-on-surface-variant)] mt-2 line-clamp-2">
-                      {lang === 'id' ? job.summaryId : job.summaryEn}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          {(['crypto', 'corporate'] as const).map((groupCat) => {
+            const jobs = CORPORATE_EXPERIENCE.filter((j) => j.category === groupCat);
+            if (jobs.length === 0) return null;
+            return (
+              <div key={groupCat} className="space-y-4">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--md-outline-subtle)] pb-2.5">
+                  <h4 className="text-sm font-semibold text-[var(--md-primary)]">
+                    {groupCat === 'crypto'
+                      ? lang === 'id'
+                        ? `Web3, Exchange & Blockchain (${jobs.length})`
+                        : `Web3, Exchanges & Blockchain (${jobs.length})`
+                      : lang === 'id'
+                        ? `IT Infrastructure, Jaringan & Pasar Modal (${jobs.length})`
+                        : `IT Infrastructure, Network & Capital Market (${jobs.length})`}
+                  </h4>
+                  <span className="text-xs font-mono-num text-[var(--md-on-surface-variant)]">
+                    {groupCat === 'crypto' ? '2018 – Present' : '2010 – 2018'}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {jobs.map((job) => {
+                    const isHighlighted = highlightedIds.includes(job.id);
+                    return (
+                      <button
+                        key={job.id}
+                        type="button"
+                        onClick={() => onSelect({ type: 'corporate', item: job })}
+                        className={`text-left group rounded-[24px] p-6 flex items-start gap-4 cursor-pointer md-transition ${
+                          hasHighlight
+                            ? isHighlighted
+                              ? 'bg-[var(--md-primary-container)]/55 ring-2 ring-[var(--md-primary)]'
+                              : 'bg-[var(--md-surface-low)] opacity-45 hover:opacity-100'
+                            : 'bg-[var(--md-surface-low)] hover:bg-[var(--md-surface-container)]'
+                        }`}
+                      >
+                        <CorporateOfficialLogo logoKey={job.logoKey} className="w-12 h-12 shrink-0 mt-0.5" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-xs font-mono-num text-[var(--md-on-surface-variant)] truncate">
+                              {job.period} · {job.location}
+                            </p>
+                            <ArrowUpRight className="w-4 h-4 text-[var(--md-on-surface-variant)] opacity-60 group-hover:opacity-100 shrink-0 md-transition" />
+                          </div>
+                          <h5 className="text-lg font-bold tracking-tight mt-1">{job.company}</h5>
+                          <p className="text-sm font-semibold text-[var(--md-primary)] mt-0.5">
+                            {lang === 'id' ? job.roleId : job.roleEn}
+                          </p>
+                          <p className="text-sm text-[var(--md-on-surface-variant)] mt-2 line-clamp-2">
+                            {lang === 'id' ? job.summaryId : job.summaryEn}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </section>

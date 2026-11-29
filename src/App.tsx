@@ -33,8 +33,7 @@ import { SocialProofSection } from './components/SocialProofSection';
 import { SkillsEducationSection } from './components/SkillsEducationSection';
 import { SocialAndContactSection } from './components/SocialAndContactSection';
 import { ExperienceDetailModal, ModalSelection } from './components/ExperienceDetailModal';
-import { SocialBrandIcon } from './components/BrandIcons';
-import { ExchangeOfficialLogo } from './components/ExchangeLogos';
+import { ExchangeOfficialLogo, SocialBrandIcon } from './components/BrandIcons';
 import { MaterialDivider } from './components/MaterialDivider';
 import { AppSkeleton } from './components/AppSkeleton';
 
@@ -339,8 +338,8 @@ export default function App() {
 
                 <p className="text-base sm:text-lg leading-relaxed text-[var(--md-on-surface-variant)] max-w-2xl">
                   {lang === 'id'
-                    ? 'Trader Cryptocurrency profesional dan Content Creator (@itsmefsw) sekaligus Founder CHVerse (sebelumnya CryptoHunters). Berpengalaman menjembatani 13 exchange kripto global dan lokal dengan komunitas trader Indonesia melalui eksekusi pasar, konten YouTube & TikTok, serta kemitraan Web3.'
-                    : 'Professional Cryptocurrency Trader, Content Creator (@itsmefsw), and Founder of CHVerse (formerly CryptoHunters). Connecting 13 global and Indonesian crypto exchanges with active trading communities through market execution, YouTube & TikTok content, and Web3 partnerships.'}
+                    ? `Trader Cryptocurrency profesional dan Content Creator (@itsmefsw) sekaligus Founder CHVerse (sebelumnya CryptoHunters). Berpengalaman menjembatani ${EXCHANGE_PARTNERS.length} exchange kripto global dan lokal dengan komunitas trader Indonesia melalui eksekusi pasar, konten YouTube & TikTok, serta kemitraan Web3.`
+                    : `Professional Cryptocurrency Trader, Content Creator (@itsmefsw), and Founder of CHVerse (formerly CryptoHunters). Connecting ${EXCHANGE_PARTNERS.length} global and Indonesian crypto exchanges with active trading communities through market execution, YouTube & TikTok content, and Web3 partnerships.`}
                 </p>
 
                 {/* Primary & Secondary Focus Highlights (Clean Tonal Surfaces, No Pills) */}
@@ -465,17 +464,17 @@ export default function App() {
               {
                 value: String(EXCHANGE_PARTNERS.length),
                 title: lang === 'id' ? 'Crypto Exchange Resmi' : 'Official Crypto Exchanges',
-                subtitle: 'LBank · Binance · Bybit · Bitget · OKX',
+                subtitle: 'LBank · Binance · Bybit · BingX · MEXC',
               },
               {
                 value: '35+',
                 title: lang === 'id' ? 'Event & AMA di LBank' : 'Events & AMAs with LBank',
-                subtitle: 'Plus Binance Live & Tokenomy',
+                subtitle: '16 Ep. TRABAS · Binance Live · Tokenomy',
               },
               {
                 value: String(CHVERSE_CHANNELS.length),
                 title: lang === 'id' ? 'Kanal & Hub CHVerse' : 'CHVerse Channels & Hub',
-                subtitle: 'CHVerse · Trading · Chat · Link3',
+                subtitle: 'CHVerse · @CHVerse_AM · Trading · Link3',
               },
               {
                 value: `10+ ${lang === 'id' ? 'Thn' : 'Yrs'}`,
@@ -565,7 +564,7 @@ export default function App() {
         <SocialAndContactSection lang={lang} selectedTopic={selectedCollaborationTopic} />
       </main>
 
-      <footer className="border-t border-[var(--md-outline-subtle)] pt-10 pb-20 sm:pb-12">
+      <footer className="border-t border-[var(--md-outline-subtle)] pt-10 pb-24 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-4 text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="font-normal text-[var(--md-on-surface-variant)]">
@@ -625,23 +624,23 @@ export default function App() {
         onClose={() => setModalSelection(null)}
       />
 
-      {/* Circular Primary-Colored Back to Top FAB (> 500px scroll) */}
+      {/* Gemini-Style Minimalist Circular Back-to-Top Button (> 500px scroll) */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, scale: 0.85, y: 12 }}
+            initial={{ opacity: 0, scale: 0.88, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 12 }}
-            whileHover={{ scale: 1.06 }}
+            exit={{ opacity: 0, scale: 0.88, y: 12 }}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
             title={lang === 'id' ? 'Kembali ke atas' : 'Back to top'}
-            className="no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--md-primary)]/95 backdrop-blur-xs text-[var(--md-on-primary)] shadow-lg flex items-center justify-center cursor-pointer"
+            className="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-10 h-10 rounded-full bg-[var(--md-surface)]/95 dark:bg-[var(--md-surface-high)]/95 hover:bg-[var(--md-surface-container)] text-[var(--md-on-surface)] border border-[var(--md-outline)]/65 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.12),0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] flex items-center justify-center cursor-pointer transition-colors duration-150"
           >
-            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowUp className="w-[18px] h-[18px]" strokeWidth={2.1} />
           </motion.button>
         )}
       </AnimatePresence>

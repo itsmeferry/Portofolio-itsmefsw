@@ -128,6 +128,295 @@ export const WebPortalIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) =>
   </svg>
 );
 
+export interface BrandLogoEntry {
+  src?: string;
+  alt: string;
+  label: string;
+  bg?: string;
+  fit?: 'cover' | 'contain';
+}
+
+export const BRAND_LOGO_SOURCES: Record<string, BrandLogoEntry> = {
+  // Global & Tier-1 Exchanges (Local Verified Official Logos)
+  binance: {
+    src: '/assets/exchanges/binance_cmc.png',
+    alt: 'Binance Official Logo',
+    label: 'BNB',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  okx: {
+    src: '/assets/exchanges/okx_cmc.png',
+    alt: 'OKX Official Logo',
+    label: 'OKX',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bybit: {
+    src: '/assets/exchanges/bybit_cmc.png',
+    alt: 'Bybit Official Logo',
+    label: 'BYB',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bitget: {
+    src: '/assets/exchanges/bitget_cmc.png',
+    alt: 'Bitget Official Logo',
+    label: 'BGB',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  lbank: {
+    src: '/assets/exchanges/lbank_cmc.png',
+    alt: 'LBank Official Logo',
+    label: 'LBK',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bingx: {
+    src: '/assets/exchanges/bingx_official.png',
+    alt: 'BingX Official Logo',
+    label: 'BGX',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  mexc: {
+    src: '/assets/exchanges/mexc_official.png',
+    alt: 'MEXC (ex-MXC) Official Logo',
+    label: 'MXC',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bydfi: {
+    src: '/assets/exchanges/bydfi_official.png',
+    alt: 'BYDFi (ex-Bityard) Official Logo',
+    label: 'BDF',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bitrue: {
+    src: '/assets/exchanges/bitrue_cmc.png',
+    alt: 'Bitrue Exchange Official Logo',
+    label: 'BTR',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bkex: {
+    src: '/assets/exchanges/bkex_cmc.png',
+    alt: 'BKEX Exchange Official Logo',
+    label: 'BKX',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  moonxbt: {
+    src: '/assets/exchanges/moonxbt_official.png',
+    alt: 'MoonXBT Official Logo',
+    label: 'MXB',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  boboo: {
+    src: '/assets/exchanges/boboo_cmc.png',
+    alt: 'Boboo Official Logo',
+    label: 'BOB',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  crex24: {
+    src: '/assets/exchanges/crex24_cmc.png',
+    alt: 'Crex24 Official Logo',
+    label: 'C24',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  aevo: {
+    src: '/assets/exchanges/aevo_cmc.png',
+    alt: 'Aevo Exchange Official Logo',
+    label: 'AEVO',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+
+  // Indonesian Licensed Exchanges & Crypto Platforms (Local Verified Official Logos)
+  pintu: {
+    src: '/assets/exchanges/pintu_cmc.png',
+    alt: 'PINTU Official Logo',
+    label: 'PNT',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  tokocrypto: {
+    src: '/assets/exchanges/tokocrypto_cmc.png',
+    alt: 'Tokocrypto Official Logo',
+    label: 'TKO',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  reku: {
+    src: '/assets/exchanges/reku_cmc.png',
+    alt: 'Reku Official Logo',
+    label: 'RKU',
+    bg: '#FFFFFF',
+    fit: 'cover',
+  },
+  tokenomy: {
+    src: '/assets/exchanges/tokenomy_cmc.png',
+    alt: 'Tokenomy Official Logo',
+    label: 'TEN',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  zipmex: {
+    src: '/assets/exchanges/zipmex_cmc.png',
+    alt: 'Zipmex Official Logo',
+    label: 'ZMT',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bittime: {
+    src: '/assets/exchanges/bittime_fav.png',
+    alt: 'Bittime Official Logo',
+    label: 'BTM',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  nobi: {
+    src: '/assets/exchanges/nobi_mark.svg',
+    alt: 'NOBI Official Logo',
+    label: 'NOBI',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+
+  // Corporate, Web3 Community, Media & Token Ecosystem Partners (Local Verified Official Logos)
+  telkom: {
+    src: '/assets/exchanges/telkom_official.png',
+    alt: 'PT. Telkom Indonesia Official Logo',
+    label: 'TLK',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  visionet: {
+    src: '/assets/exchanges/visionet.png',
+    alt: 'PT. Visionet Data International Official Logo',
+    label: 'VDI',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  bei: {
+    src: '/assets/exchanges/idx.png',
+    alt: 'Bursa Efek Indonesia (IDX) Official Logo',
+    label: 'IDX',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  cfund: {
+    src: '/assets/exchanges/cfund_official.png',
+    alt: 'PT. CFUND Official Logo',
+    label: 'CF',
+    bg: '#FFFFFF',
+    fit: 'cover',
+  },
+  bullets: {
+    src: '/assets/exchanges/bullets_official.png',
+    alt: 'Bullets Finance Official Logo',
+    label: 'BLT',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  chverse: {
+    src: '/assets/exchanges/chverse_official.jpg',
+    alt: 'CHVerse Official Logo',
+    label: 'CHV',
+    bg: '#FFFFFF',
+    fit: 'cover',
+  },
+  mediakrypto: {
+    src: '/assets/exchanges/mediakrypto_official.jpg',
+    alt: 'Media Kripto Official Logo',
+    label: 'MK',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  vcgamers: {
+    src: '/assets/exchanges/vcgamers_cmc.png',
+    alt: 'VCGamers ($VCG) Official Logo',
+    label: 'VCG',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  sandbox: {
+    src: '/assets/exchanges/sandbox_cmc.png',
+    alt: 'The Sandbox ($SAND) Official Logo',
+    label: 'SAND',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  cardano: {
+    src: '/assets/exchanges/cardano_cmc.png',
+    alt: 'Cardano Official Logo',
+    label: 'ADA',
+    bg: '#FFFFFF',
+    fit: 'contain',
+  },
+  brcdex: {
+    src: '/assets/exchanges/brcdex_cmc.png',
+    alt: 'BRCDEX (BRC-20 DEX) Official Logo',
+    label: 'BRC',
+    bg: '#FFFFFF',
+    fit: 'cover',
+  },
+  web3: {
+    src: '/assets/exchanges/web3_official.png',
+    alt: 'Web3 Foundation Official Logo',
+    label: 'W3',
+    bg: '#FFFFFF',
+    fit: 'cover',
+  },
+};
+
+export function ExchangeOfficialLogo({ id, className = 'w-11 h-11' }: { id: string; className?: string }) {
+  const [failed, setFailed] = React.useState(false);
+  const entry = BRAND_LOGO_SOURCES[id];
+
+  if (!entry || !entry.src || failed) {
+    return (
+      <div
+        className={`${className} rounded-[14px] flex items-center justify-center font-display font-bold text-xs shrink-0 ${
+          entry?.bg ? 'text-white' : 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+        }`}
+        style={entry?.bg && entry.bg !== '#FFFFFF' ? { backgroundColor: entry.bg } : undefined}
+        aria-label={entry?.alt ?? id}
+      >
+        {entry?.label ?? id.slice(0, 3).toUpperCase()}
+      </div>
+    );
+  }
+
+  const isCover = entry.fit === 'cover';
+
+  return (
+    <div
+      className={`${className} rounded-[14px] overflow-hidden bg-white border border-black/8 flex items-center justify-center shrink-0 ${
+        isCover ? '' : 'p-1.5'
+      }`}
+    >
+      <img
+        src={entry.src}
+        alt={entry.alt}
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={`w-full h-full ${isCover ? 'object-cover' : 'object-contain'}`}
+      />
+    </div>
+  );
+}
+
+export const CorporateOfficialLogo: React.FC<{ logoKey: string } & IconProps> = ({
+  logoKey,
+  className = 'w-11 h-11',
+}) => <ExchangeOfficialLogo id={logoKey} className={className} />;
+
 export function SocialBrandIcon({ id, className = 'w-7 h-7' }: { id: string; className?: string }) {
   switch (id) {
     case 'youtube':

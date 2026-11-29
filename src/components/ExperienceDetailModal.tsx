@@ -20,7 +20,7 @@ import {
   Lang,
   PROFILE_DATA,
 } from '../data/portfolioData';
-import { CorporateOfficialLogo, ExchangeOfficialLogo } from './ExchangeLogos';
+import { CorporateOfficialLogo, ExchangeOfficialLogo } from './BrandIcons';
 
 export type ModalSelection =
   | { type: 'exchange'; item: ExchangePartner }
