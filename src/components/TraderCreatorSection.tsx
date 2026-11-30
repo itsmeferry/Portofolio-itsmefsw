@@ -13,18 +13,13 @@ import {
   BarChart3,
   CandlestickChart,
   Coins,
-  Image as ImageIcon,
   Play,
   Send,
-  ShieldCheck,
   TrendingUp,
   Video,
   X,
 } from 'lucide-react';
 import {
-  AFFILIATE_TRADING_VOLUMES,
-  AFFILIATE_VOLUME_SUMMARY,
-  AffiliateVolumeRecord,
   AUDIENCE_REACH_METRICS,
   CHVERSE_CHANNELS,
   EXCHANGE_PARTNERS,
@@ -40,7 +35,7 @@ import {
   TOKEN_PROJECTS,
   TRADING_CASE_STUDIES,
 } from '../data/portfolioData';
-import { ExchangeOfficialLogo, TelegramIcon, TikTokIcon, YouTubeIcon } from './BrandIcons';
+import { TelegramIcon, TikTokIcon, YouTubeIcon } from './BrandIcons';
 
 interface TraderCreatorSectionProps {
   lang: Lang;
@@ -62,15 +57,10 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
   const [selectedCreatorSignal, setSelectedCreatorSignal] = useState<SignalTradingSetupItem | null>(
     null
   );
-  const [selectedProof, setSelectedProof] = useState<{
-    record: AffiliateVolumeRecord;
-    shotIndex: number;
-  } | null>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedProof(null);
         setSelectedCreatorVideo(null);
         setSelectedCreatorSignal(null);
       }
@@ -403,83 +393,6 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
               </div>
             </div>
           </div>
-
-          {/* Verified Affiliate Trading Volume Portfolio */}
-          <div className="rounded-[28px] bg-[var(--md-surface-low)] p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[var(--md-outline-subtle)]">
-              <div>
-                <p className="text-xs font-semibold text-[var(--md-primary)] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>
-                    {lang === 'id'
-                      ? 'Portofolio Volume Trading Afiliasi · Terverifikasi Screenshot Exchange'
-                      : 'Verified Affiliate Trading Volume Portfolio · Exchange Dashboard Proofs'}
-                  </span>
-                </p>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight mt-1">
-                  {lang === 'id'
-                    ? `${AFFILIATE_VOLUME_SUMMARY.totalTrackedVolumeUsdt} Akumulasi Volume & ${AFFILIATE_VOLUME_SUMMARY.totalReferralsAndInvitees} Referral`
-                    : `${AFFILIATE_VOLUME_SUMMARY.totalTrackedVolumeUsdt} Tracked Volume & ${AFFILIATE_VOLUME_SUMMARY.totalReferralsAndInvitees} Referrals`}
-                </h3>
-              </div>
-              <p className="text-xs font-mono-num text-[var(--md-on-surface-variant)] shrink-0">
-                {lang === 'id'
-                  ? `${AFFILIATE_VOLUME_SUMMARY.verifiedExchangesCount} Exchange Terverifikasi`
-                  : `${AFFILIATE_VOLUME_SUMMARY.verifiedExchangesCount} Verified Exchanges`}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {AFFILIATE_TRADING_VOLUMES.map((vol) => (
-                <div
-                  key={vol.id}
-                  className="rounded-[22px] bg-[var(--md-surface)] p-5 flex flex-col justify-between gap-4 border border-[var(--md-outline-subtle)] hover:border-[var(--md-primary)]/40 md-transition"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <ExchangeOfficialLogo id={vol.exchangeId} className="w-11 h-11 shrink-0" />
-                        <div className="min-w-0">
-                          <h4 className="text-base font-bold tracking-tight truncate">{vol.exchangeName}</h4>
-                          <p className="text-[11px] text-[var(--md-on-surface-variant)] truncate">{vol.roleLabel}</p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProof({ record: vol, shotIndex: 0 })}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--md-primary-container)]/75 text-[var(--md-on-primary-container)] text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:bg-[var(--md-primary)] hover:text-[var(--md-on-primary)] md-transition"
-                      >
-                        <ImageIcon className="w-3 h-3" />
-                        <span>{lang === 'id' ? 'Bukti' : 'Proof'}</span>
-                      </button>
-                    </div>
-
-                    <div>
-                      <p className="text-xl sm:text-2xl font-bold font-mono-num text-[var(--md-primary)]">
-                        {vol.volumeDisplay}
-                      </p>
-                      <p className="text-xs text-[var(--md-on-surface-variant)] mt-0.5">
-                        {lang === 'id' ? vol.volumeSubId : vol.volumeSubEn}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
-                      {lang === 'id' ? vol.breakdownId : vol.breakdownEn}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[var(--md-outline-subtle)] flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono-num font-semibold text-[var(--md-on-surface)] truncate">
-                      {vol.referralsDisplay}
-                    </span>
-                    <span className="font-mono-num font-semibold text-[var(--md-primary)] shrink-0">
-                      {vol.commissionDisplay}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       ) : (
         <div className="space-y-6">
@@ -616,13 +529,13 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
                   },
                   {
                     id: 'tiktok',
-                    idLabel: `TikTok Trading & Signal (${TIKTOK_TRADING_VIDEOS.length})`,
-                    enLabel: `TikTok Trading & Signal (${TIKTOK_TRADING_VIDEOS.length})`,
+                    idLabel: `TikTok @itsmefsw (${TIKTOK_TRADING_VIDEOS.length})`,
+                    enLabel: `TikTok @itsmefsw (${TIKTOK_TRADING_VIDEOS.length})`,
                   },
                   {
                     id: 'signal',
-                    idLabel: `Signal Trading (${SIGNAL_TRADING_SETUPS.length})`,
-                    enLabel: `Signal Setups (${SIGNAL_TRADING_SETUPS.length})`,
+                    idLabel: `Telegram @CHVerse_Trading (${SIGNAL_TRADING_SETUPS.length})`,
+                    enLabel: `Telegram @CHVerse_Trading (${SIGNAL_TRADING_SETUPS.length})`,
                   },
                   {
                     id: 'youtube',
@@ -714,13 +627,11 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-6 h-6 rounded-lg bg-[var(--md-primary-container)] text-[var(--md-primary)] flex items-center justify-center">
-                      <CandlestickChart className="w-4 h-4" />
-                    </div>
+                    <TelegramIcon className="w-5 h-5" />
                     <h4 className="text-base sm:text-lg font-bold tracking-tight">
                       {lang === 'id'
-                        ? 'Signal Trading, Scalping & Chart Setup (TikTok @itsmefsw · @CHVerse_Trading)'
-                        : 'Signal Trading, Scalping & Chart Setups (@itsmefsw · @CHVerse_Trading)'}
+                        ? 'Channel Telegram Signal Trading (@CHVerse_Trading)'
+                        : 'Telegram Signal Trading Channel (@CHVerse_Trading)'}
                     </h4>
                   </div>
                 </div>
@@ -811,7 +722,11 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
                       key={vid.id}
                       type="button"
                       onClick={() => setSelectedCreatorVideo(vid)}
-                      className="text-left rounded-[22px] bg-[var(--md-surface)] hover:bg-[var(--md-surface-container)] overflow-hidden cursor-pointer md-transition group flex flex-col justify-between border border-[var(--md-outline-subtle)]"
+                      className={`text-left rounded-[22px] overflow-hidden cursor-pointer md-transition group flex flex-col justify-between ${
+                        vid.highlighted
+                          ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+                          : 'bg-[var(--md-surface)] hover:bg-[var(--md-surface-container)] border border-[var(--md-outline-subtle)]'
+                      }`}
                     >
                       <div>
                         <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -833,7 +748,11 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
                         </div>
 
                         <div className="p-4 space-y-1">
-                          <p className="text-[11px] font-medium text-[var(--md-primary)] truncate">
+                          <p
+                            className={`text-[11px] font-medium truncate ${
+                              vid.highlighted ? 'opacity-85 font-semibold' : 'text-[var(--md-primary)]'
+                            }`}
+                          >
                             {lang === 'id' ? vid.categoryId : vid.categoryEn}
                           </p>
                           <h5 className="text-sm sm:text-base font-bold tracking-tight leading-snug group-hover:text-[var(--md-primary)] md-transition line-clamp-2">
@@ -1001,17 +920,9 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold whitespace-nowrap shrink-0"
                 >
-                  <span>{lang === 'id' ? 'Buka Signal' : 'Open Signal'}</span>
+                  <TelegramIcon className="w-4 h-4" />
+                  <span>{lang === 'id' ? 'Buka di Telegram' : 'Open on Telegram'}</span>
                   <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={selectedCreatorSignal.tiktokUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[var(--md-surface-container)] text-xs font-semibold whitespace-nowrap shrink-0"
-                >
-                  <TikTokIcon className="w-3.5 h-3.5" />
-                  <span>TikTok @itsmefsw</span>
                 </a>
                 <button
                   type="button"
@@ -1022,74 +933,6 @@ export const TraderCreatorSection: React.FC<TraderCreatorSectionProps> = ({
                   <X className="w-4 h-4" />
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Screenshot Proof Lightbox Modal for Affiliate Volume */}
-      {selectedProof && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProof.record.exchangeName}
-          onClick={() => setSelectedProof(null)}
-        >
-          <div
-            className="w-full max-w-3xl rounded-[28px] bg-[var(--md-surface)] text-[var(--md-on-surface)] overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-black flex items-center justify-center max-h-[68vh] overflow-hidden p-2">
-              <img
-                src={selectedProof.record.proofShots[selectedProof.shotIndex]?.imageUrl}
-                alt={`${selectedProof.record.exchangeName} proof`}
-                referrerPolicy="no-referrer"
-                className="max-w-full max-h-[66vh] object-contain rounded-xl"
-              />
-            </div>
-
-            <div className="p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-mono-num text-[var(--md-primary)] font-semibold">
-                    {selectedProof.record.volumeDisplay} · {selectedProof.record.commissionDisplay}
-                  </p>
-                  <h3 className="text-lg font-bold tracking-tight">
-                    {selectedProof.record.exchangeName} — {selectedProof.record.proofShots[selectedProof.shotIndex]?.label}
-                  </h3>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProof(null)}
-                    aria-label="Close modal"
-                    className="w-9 h-9 rounded-2xl bg-[var(--md-surface-container)] hover:bg-[var(--md-surface-high)] flex items-center justify-center cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {selectedProof.record.proofShots.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--md-outline-subtle)]">
-                  {selectedProof.record.proofShots.map((shot, idx) => (
-                    <button
-                      key={shot.label}
-                      type="button"
-                      onClick={() => setSelectedProof({ record: selectedProof.record, shotIndex: idx })}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer md-transition ${
-                        idx === selectedProof.shotIndex
-                          ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
-                          : 'bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
-                      }`}
-                    >
-                      {shot.label}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -6,6 +6,8 @@ import {
   Blocks,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Smartphone,
   Users,
   X,
@@ -35,6 +37,17 @@ export const SkillsEducationSection: React.FC<SkillsEducationSectionProps> = ({
   onTogglePinSkill,
 }) => {
   const [bouncingSkill, setBouncingSkill] = useState<string | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollApps = (direction: 'prev' | 'next') => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = Math.min(480, el.clientWidth * 0.85);
+    el.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
 
   const handleSkillClick = (skill: string) => {
     setBouncingSkill(skill);
@@ -250,38 +263,56 @@ export const SkillsEducationSection: React.FC<SkillsEducationSectionProps> = ({
           </a>
         </div>
 
-        {/* All Built App Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {FEATURED_APP_BUILDS.map((app, idx) => {
-            const isHighlighted = idx === 0;
-            return (
+        {/* Horizontal Scrollable App Builds Carousel with Unified Material You Color Styling */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
+              {lang === 'id'
+                ? `Geser ke samping untuk melihat seluruh ${FEATURED_APP_BUILDS.length} aplikasi`
+                : `Swipe horizontally to browse all ${FEATURED_APP_BUILDS.length} production applications`}
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollApps('prev')}
+                aria-label={lang === 'id' ? 'Geser ke kiri' : 'Scroll left'}
+                className="w-9 h-9 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] hover:bg-[var(--md-primary)] hover:text-[var(--md-on-primary)] flex items-center justify-center cursor-pointer md-transition"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollApps('next')}
+                aria-label={lang === 'id' ? 'Geser ke kanan' : 'Scroll right'}
+                className="w-9 h-9 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] hover:bg-[var(--md-primary)] hover:text-[var(--md-on-primary)] flex items-center justify-center cursor-pointer md-transition"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={carouselRef}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3"
+          >
+            {FEATURED_APP_BUILDS.map((app) => (
               <div
                 key={app.id}
-                className={`rounded-[28px] p-7 sm:p-8 flex flex-col justify-between gap-6 ${
-                  isHighlighted
-                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
-                    : 'bg-[var(--md-surface-low)] text-[var(--md-on-surface)] border border-[var(--md-outline-subtle)]'
-                }`}
+                className="w-[86vw] sm:w-[440px] lg:w-[480px] shrink-0 snap-start rounded-[28px] p-7 sm:p-8 flex flex-col justify-between gap-6 bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div
-                        className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                          isHighlighted ? 'bg-[var(--md-surface)]' : 'bg-[var(--md-surface-container)]'
-                        }`}
-                      >
+                      <div className="w-12 h-12 rounded-2xl bg-[var(--md-surface)] flex items-center justify-center shrink-0">
                         <GitHubIcon className="w-7 h-7" />
                       </div>
                       <div className="min-w-0">
-                        <p
-                          className={`text-xs font-mono-num ${
-                            isHighlighted ? 'opacity-85' : 'text-[var(--md-primary)] font-semibold'
-                          }`}
-                        >
+                        <p className="text-xs font-mono-num opacity-85">
                           {lang === 'id' ? app.categoryId : app.categoryEn} · {app.version}
                         </p>
-                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight truncate">{app.name}</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight truncate">
+                          {app.name}
+                        </h3>
                       </div>
                     </div>
 
@@ -289,11 +320,7 @@ export const SkillsEducationSection: React.FC<SkillsEducationSectionProps> = ({
                       href={app.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 md-transition ${
-                        isHighlighted
-                          ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] hover:opacity-95'
-                          : 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] hover:bg-[var(--md-primary)] hover:text-[var(--md-on-primary)]'
-                      }`}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 hover:opacity-95 md-transition"
                     >
                       <span>{lang === 'id' ? 'Lihat di GitHub' : 'View on GitHub'}</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -303,44 +330,26 @@ export const SkillsEducationSection: React.FC<SkillsEducationSectionProps> = ({
                   <p className="text-sm font-semibold">
                     {lang === 'id' ? app.taglineId : app.taglineEn}
                   </p>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      isHighlighted ? 'opacity-90' : 'text-[var(--md-on-surface-variant)]'
-                    }`}
-                  >
+                  <p className="text-sm leading-relaxed opacity-90">
                     {lang === 'id' ? app.descriptionId : app.descriptionEn}
                   </p>
 
-                  <ul
-                    className={`space-y-2 pt-3 border-t text-xs sm:text-sm ${
-                      isHighlighted
-                        ? 'border-current/15 opacity-95'
-                        : 'border-[var(--md-outline-subtle)] text-[var(--md-on-surface-variant)]'
-                    }`}
-                  >
+                  <ul className="space-y-2 pt-3 border-t border-current/15 text-xs sm:text-sm opacity-95">
                     {(lang === 'id' ? app.highlightsId : app.highlightsEn).map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className={`w-4 h-4 mt-0.5 shrink-0 ${
-                            isHighlighted ? '' : 'text-[var(--md-primary)]'
-                          }`}
-                        />
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div
-                  className={`pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono-num ${
-                    isHighlighted ? 'border-current/15 opacity-85' : 'border-[var(--md-outline-subtle)] text-[var(--md-on-surface-variant)]'
-                  }`}
-                >
+                <div className="pt-3 border-t border-current/15 flex flex-wrap items-center justify-between gap-3 text-xs font-mono-num opacity-85">
                   <span>{app.techStack.join(' · ')}</span>
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
 

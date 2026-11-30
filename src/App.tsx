@@ -27,6 +27,7 @@ import {
 } from './data/portfolioData';
 import { TraderCreatorSection } from './components/TraderCreatorSection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { AffiliateVolumeSection } from './components/AffiliateVolumeSection';
 import { ExchangeEventsSection } from './components/ExchangeEventsSection';
 import { FeaturedContentSection } from './components/FeaturedContentSection';
 import { SocialProofSection } from './components/SocialProofSection';
@@ -173,9 +174,9 @@ export default function App() {
             className="inline-flex items-center gap-2.5 text-lg font-display font-bold tracking-tight whitespace-nowrap shrink-0"
           >
             <img
-              src="/assets/brand/itsmefsw_F_launcher_master.png"
+              src="/assets/brand/itsmefsw_F_mark_v3.png"
               alt="Ferry Surya Windy Monogram F"
-              className="w-8 h-8 rounded-[10px] object-cover shadow-xs shrink-0"
+              className="w-8 h-8 rounded-[10px] object-contain shrink-0"
             />
             <span>Ferry Surya Windy</span>
           </a>
@@ -528,6 +529,11 @@ export default function App() {
             setPinnedSkill(null);
           }}
         />
+
+        <MaterialDivider variant="trio" />
+
+        {/* Section 2B: Static Affiliate Trading Volume Overview */}
+        <AffiliateVolumeSection lang={lang} />
 
         <MaterialDivider variant="squircle" />
 

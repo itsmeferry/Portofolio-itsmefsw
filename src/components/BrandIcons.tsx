@@ -202,11 +202,11 @@ export const BRAND_LOGO_SOURCES: Record<string, BrandLogoEntry> = {
     fit: 'contain',
   },
   bkex: {
-    src: '/assets/exchanges/bkex_cmc.png',
+    src: '/assets/exchanges/bkex_official_v3.png',
     alt: 'BKEX Exchange Official Logo',
     label: 'BKX',
     bg: '#FFFFFF',
-    fit: 'contain',
+    fit: 'cover',
   },
   moonxbt: {
     src: '/assets/exchanges/moonxbt_official.png',
@@ -216,14 +216,14 @@ export const BRAND_LOGO_SOURCES: Record<string, BrandLogoEntry> = {
     fit: 'contain',
   },
   boboo: {
-    src: '/assets/exchanges/boboo_cmc.png',
-    alt: 'Boboo Official Logo',
+    src: '/assets/exchanges/boboo_official_v3.png',
+    alt: 'Boboo Exchange Official Logo',
     label: 'BOB',
     bg: '#FFFFFF',
     fit: 'contain',
   },
   crex24: {
-    src: '/assets/exchanges/crex24_cmc.png',
+    src: '/assets/exchanges/crex24_official_v3.png',
     alt: 'Crex24 Official Logo',
     label: 'C24',
     bg: '#FFFFFF',
@@ -239,7 +239,7 @@ export const BRAND_LOGO_SOURCES: Record<string, BrandLogoEntry> = {
 
   // Indonesian Licensed Exchanges & Crypto Platforms (Local Verified Official Logos)
   pintu: {
-    src: '/assets/exchanges/pintu_cmc.png',
+    src: '/assets/exchanges/pintu_v3.jpg',
     alt: 'PINTU Official Logo',
     label: 'PNT',
     bg: '#FFFFFF',
@@ -253,25 +253,25 @@ export const BRAND_LOGO_SOURCES: Record<string, BrandLogoEntry> = {
     fit: 'contain',
   },
   reku: {
-    src: '/assets/exchanges/reku_cmc.png',
+    src: '/assets/exchanges/reku_v3.jpg',
     alt: 'Reku Official Logo',
     label: 'RKU',
     bg: '#FFFFFF',
-    fit: 'cover',
+    fit: 'contain',
   },
   tokenomy: {
-    src: '/assets/exchanges/tokenomy_cmc.png',
+    src: '/assets/exchanges/tokenomy_v3.jpg',
     alt: 'Tokenomy Official Logo',
     label: 'TEN',
     bg: '#FFFFFF',
-    fit: 'contain',
+    fit: 'cover',
   },
   zipmex: {
-    src: '/assets/exchanges/zipmex_cmc.png',
+    src: '/assets/exchanges/zipmex_v3.png',
     alt: 'Zipmex Official Logo',
     label: 'ZMT',
     bg: '#FFFFFF',
-    fit: 'contain',
+    fit: 'cover',
   },
   bittime: {
     src: '/assets/exchanges/bittime_fav.png',
@@ -397,7 +397,7 @@ export function ExchangeOfficialLogo({ id, className = 'w-11 h-11' }: { id: stri
 
   return (
     <div
-      className={`${className} rounded-[14px] overflow-hidden bg-white border border-black/8 flex items-center justify-center shrink-0 ${
+      className={`${className} rounded-[14px] overflow-hidden bg-white flex items-center justify-center shrink-0 ${
         isCover ? '' : 'p-1.5'
       }`}
     >
