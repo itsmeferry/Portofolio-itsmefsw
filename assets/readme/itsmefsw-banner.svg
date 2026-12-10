@@ -41,8 +41,8 @@
   <path d="M1040 0 C1160 105 1270 105 1390 0 M1100 0 C1220 105 1330 105 1450 0" fill="none" stroke="#b9c9ff" stroke-opacity=".12" stroke-width="2"/>
 
   <!-- Original launcher artwork: paths, proportions and brand colors preserved from ic_launcher_full.svg. -->
-  <g transform="translate(132 82) scale(3.55)" filter="url(#iconShadow)">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="1024" height="1024">
+  <g transform="translate(132 82)" filter="url(#iconShadow)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="360" height="360">
       <defs>
         <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#121127"/>
