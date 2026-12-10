@@ -1,26 +1,32 @@
-PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED
+MIT License
 
-Copyright (c) 2026 Ferry Surya Windy.
+Copyright (c) 2026 Ferry Surya Windy
 
-The source code, design, visual identity, original content, documentation, and
-other materials in this repository (collectively, the "Materials") are
-proprietary and protected by applicable copyright and intellectual property
-laws.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the software source code in this repository (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-No license or other permission is granted to any person to use, reproduce,
-copy, modify, adapt, publish, distribute, sublicense, sell, create derivative
-works from, or otherwise exploit any part of the Materials, in whole or in
-part, without the prior express written permission of the copyright owner.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Access to or public availability of this repository does not constitute a
-grant of rights or permission.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-Third-party software, libraries, fonts, media, and other materials included
-or referenced by this project remain subject to their respective licenses and
-terms. This notice does not replace or override those third-party terms.
+SCOPE CLARIFICATION
 
-THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+This MIT license applies to the software source code only. It does not grant
+permission to use personal names, trademarks, logos, photographs, profile
+images, portfolio text or other personal/original media and assets in this
+repository. Such materials remain reserved to their respective rights holders
+unless a separate written permission or license says otherwise.
 
-For permission requests, contact the copyright owner through the official
-contact channels listed in the repository README.
+Third-party components and assets remain subject to their own licenses and
+terms. This scope clarification does not override any third-party license.
