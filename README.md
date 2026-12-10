@@ -1,89 +1,138 @@
-# Portofolio — Ferry Surya Windy (@itsmefsw)
+<p align="center">
+  <img src="assets/readme/itsmefsw-banner.svg" alt="Ferry Surya Windy — Trader, Content Creator, Web3 Builder" width="100%" />
+</p>
 
-Portofolio profesional resmi **Ferry Surya Windy** — Cryptocurrency Trader, Content Creator (@itsmefsw), Founder CHVerse Official (sebelumnya CryptoHunters), serta pembangun aplikasi Android, Apple (iOS/macOS), dan Web3.
+<h1 align="center">Ferry Surya Windy <sup>@itsmefsw</sup></h1>
 
-Website ini dirancang dengan pendekatan **Android 17 Material You / Material 3 Expressive**, tema tonal dinamis, dukungan bahasa Indonesia dan Inggris, serta dokumentasi perjalanan profesional, kolaborasi, dan karya.
+<p align="center">
+  <strong>Cryptocurrency Trader · Content Creator · Web3 Business Development · App Builder</strong>
+</p>
 
-## Fitur utama
+<p align="center">
+  <a href="https://itsmefsw-portfolio.ai.studio/"><img src="https://img.shields.io/badge/Portfolio-Visit-0B8F75?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://github.com/itsmeferry"><img src="https://img.shields.io/badge/GitHub-itsmeferry-172B2A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://t.me/FerrySurya"><img src="https://img.shields.io/badge/Telegram-Contact-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-54C7A5?style=for-the-badge" alt="MIT License" />
+</p>
 
-### Pengalaman visual dan aksesibilitas
-- Tema Material You dengan tiga seed palette: **Cobalt**, **Emerald**, dan **Amber**.
-- Mode tampilan **Light** dan **Dark**.
-- Deteksi bahasa browser otomatis (**ID / EN**) dengan opsi pergantian bahasa manual.
-- Tata letak responsif, navigasi cepat untuk perangkat mobile, dan pemisah bagian geometris beranimasi.
+---
 
-### Profil profesional dan rekam jejak
-- Profil dan fokus profesional sebagai trader cryptocurrency, content creator, serta founder CHVerse.
-- Grafik interaktif untuk pertumbuhan jangkauan konten dan komunitas menggunakan Recharts.
-- Studi kasus dan catatan aktivitas trading, termasuk Tokenomy Terbukti Cuan, Tokenomy Academy 33, dan Multi-Exchange Playbook.
-- Riwayat kolaborasi dengan 13 exchange: LBank, Binance, Bybit, Bitget, OKX, Tokenomy, Tokocrypto, Reku, PINTU, Bittime, Zipmex, Boboo, dan Crex24.
-- Riwayat pengalaman kerja, pendidikan, sertifikasi, dan ringkasan CV.
+## ✦ About this portfolio
 
-### Creator, komunitas, dan kolaborasi
-- Metrik dan kanal konten @itsmefsw.
-- Media Kit untuk kerja sama KOL dan agensi Web3, termasuk AMA, review YouTube/TikTok, kelas live trading, dan ekspansi pasar Indonesia.
-- Arsip event dan AMA, galeri poster dengan pratinjau lightbox, serta pemutar video YouTube.
-- Formulir pesan cepat dengan tautan Email, WhatsApp, dan Telegram.
+This repository contains the source code for the personal portfolio of **Ferry Surya Windy (@itsmefsw)** — a professional profile highlighting work across cryptocurrency trading, content creation, Web3 partnerships, community building, and application development.
 
-### Keahlian dan proyek
-- Matriks keahlian dalam tiga kelompok:
-  1. Trading, Blockchain & Content Creation.
-  2. Android, Apple (iOS/macOS) & Web3 App Build.
-  3. Basic IT, Jaringan, Hardware & Desain Grafis.
-- Sorotan proyek aplikasi **[WargaKITA-17](https://github.com/itsmeferry/WargaKITA-17)**.
-- Ringkasan CV dengan akses ke dokumen PDF yang disediakan di website.
+The experience is built around **Android 17 Material You / Material 3 Expressive** principles: expressive tonal colors, soft surfaces, responsive layouts, and a polished interface. It supports Indonesian and English, with automatic browser-language detection.
 
-### Metadata dan berbagi
-- Metadata SEO, Open Graph, Twitter Summary Large Image, dan Schema.org JSON-LD.
-- Tautan sosial dan profil profesional resmi.
+## ✧ Highlights
 
-## Teknologi
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>◈ Professional journey</h3>
+      - Work experience, education, and certifications<br/>
+      - CV summary and downloadable CV documents<br/>
+      - Collaboration history across 13 crypto exchanges
+    </td>
+    <td width="50%" valign="top">
+      <h3>◈ Creator & community</h3>
+      - Content reach and community growth charts<br/>
+      - Event and AMA archive with poster gallery<br/>
+      - Media Kit and collaboration information
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>◈ Skills & projects</h3>
+      - Trading, blockchain, and content creation<br/>
+      - Android, Apple, and Web3 app building<br/>
+      - IT fundamentals, networking, and design
+    </td>
+    <td width="50%" valign="top">
+      <h3>◈ Interactive experience</h3>
+      - Cobalt, Emerald, and Amber color palettes<br/>
+      - Light and Dark appearance modes<br/>
+      - Indonesian / English language support
+    </td>
+  </tr>
+</table>
 
-| Area | Teknologi |
+## ◇ Featured areas
+
+| Area | What you'll find |
 | --- | --- |
-| UI | React 19, TypeScript |
-| Build & development | Vite 8 |
-| Styling | Tailwind CSS v4, CSS custom properties |
-| Motion | Motion |
-| Charts | Recharts |
-| Icons | Lucide React |
+| **Trader & Creator** | Professional focus, trading case studies, audience metrics, and creator services |
+| **Experience** | Professional history, exchange partnerships, education, and certifications |
+| **Events & AMA** | Event archive, official posters, and embedded YouTube content |
+| **Skills & Education** | Three skill groups covering Web3, app development, and IT foundations |
+| **App Builder** | Featured application work, including [WargaKITA-17](https://github.com/itsmeferry/WargaKITA-17) |
+| **Contact** | Direct Email, WhatsApp, and Telegram contact options |
+
+## ◈ Tech stack
+
+<p>
+  <img src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Recharts-3-22A699?style=flat-square" alt="Recharts" />
+  <img src="https://img.shields.io/badge/Motion-12-8B5CF6?style=flat-square" alt="Motion" />
+  <img src="https://img.shields.io/badge/Lucide_React-Icons-F06B9A?style=flat-square" alt="Lucide React" />
+  <img src="https://img.shields.io/badge/Google_GenAI-SDK-4285F4?style=flat-square&logo=googlegemini" alt="Google GenAI SDK" />
+</p>
+
+| Layer | Technology |
+| --- | --- |
+| UI framework | React 19, TypeScript |
+| Development & build | Vite 8 |
+| Styling | Tailwind CSS v4, custom CSS properties |
+| Animation | Motion |
+| Data visualization | Recharts |
+| Icon system | Lucide React |
 | AI integration | Google GenAI SDK |
 | Typography | Outfit, Plus Jakarta Sans, JetBrains Mono |
 
-## Menjalankan secara lokal
+## ⌘ Run locally
 
-### Prasyarat
-- Node.js yang kompatibel dengan versi Vite di proyek, atau Bun.
-- API key Gemini jika menjalankan fitur yang memerlukan integrasi Gemini.
+### Requirements
 
-### Instalasi
+- Node.js version compatible with the Vite version used in this project, or Bun.
+- Gemini API key for features that call the Gemini API.
 
-Dengan Bun (tersedia `bun.lock`):
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/itsmeferry/Portofolio-itsmefsw.git
+cd Portofolio-itsmefsw
+```
+
+### 2. Install dependencies
+
+Using Bun:
 
 ```bash
 bun install
 ```
 
-Atau dengan npm:
+Or npm:
 
 ```bash
 npm install
 ```
 
-### Konfigurasi environment
+### 3. Configure environment variables
 
-Salin `.env.example` menjadi `.env`, lalu isi nilai yang diperlukan:
+Copy `.env.example` to `.env` and set the values required by your local environment:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 APP_URL=http://localhost:3000
 ```
 
-Jangan commit file `.env` atau membagikan API key. Pada Google AI Studio, konfigurasi secret melalui panel **Secrets**; AI Studio menyediakan nilai runtime yang diperlukan.
+Keep secrets private. Never commit your real `.env` file or expose API keys. In Google AI Studio, configure secrets through the **Secrets** panel.
 
-### Perintah pengembangan
+### 4. Start the development server
 
-Dengan Bun:
+With Bun:
 
 ```bash
 bun run dev
@@ -92,7 +141,7 @@ bun run build
 bun run preview
 ```
 
-Dengan npm:
+With npm:
 
 ```bash
 npm run dev
@@ -101,20 +150,30 @@ npm run build
 npm run preview
 ```
 
-Server pengembangan berjalan pada port **3000**. Perintah `lint` menjalankan pemeriksaan tipe TypeScript (`tsc --noEmit`), sedangkan `build` menghasilkan build produksi Vite.
+The development server uses port **3000**. The `lint` script runs the TypeScript check (`tsc --noEmit`); `build` creates the production Vite bundle.
 
-## Tautan resmi
+## ↗ Connect
 
-- **Portfolio:** [itsmefsw](https://itsmefsw-portfolio.ai.studio/)
-- **GitHub:** [github.com/itsmeferry](https://github.com/itsmeferry)
-- **Telegram:** [t.me/FerrySurya](https://t.me/FerrySurya)
-- **CHVerse:** [CHVerse Hub](https://link3.to/chverse) · [Telegram Channel](https://t.me/CHVerse)
-- **Link3:** [link3.to/itsmeferry](https://link3.to/itsmeferry)
-- **YouTube / TikTok / X / Instagram:** @itsmefsw
-- **Email:** fsurya1992@gmail.com
+<p align="center">
+  <a href="https://itsmefsw-portfolio.ai.studio/">Portfolio</a> ·
+  <a href="https://github.com/itsmeferry">GitHub</a> ·
+  <a href="https://t.me/FerrySurya">Telegram</a> ·
+  <a href="https://link3.to/itsmeferry">Link3</a> ·
+  <a href="https://link3.to/chverse">CHVerse</a>
+</p>
 
-## Lisensi dan hak penggunaan
+<p align="center">
+  <strong>Business & collaboration:</strong> <a href="mailto:fsurya1992@gmail.com">fsurya1992@gmail.com</a>
+</p>
 
-Kode sumber, desain, identitas visual, konten portofolio, dan materi orisinal dalam repositori ini bersifat **proprietary** dan dilindungi hak cipta. Hak cipta tetap dimiliki oleh pemiliknya; publikasi repositori ini tidak memberikan izin untuk menyalin, memodifikasi, mendistribusikan, atau menggunakan materi tersebut tanpa persetujuan tertulis.
+---
 
-Lihat [LICENSE](./LICENSE) untuk ketentuan lengkap. Dependensi dan materi pihak ketiga tetap tunduk pada lisensi atau ketentuan masing-masing.
+## License
+
+The **software source code** in this repository is licensed under the [MIT License](./LICENSE).
+
+This grant applies to the code only. It does **not** automatically grant rights to personal branding, names, logos, photographs, portfolio content, documents, or other original media and assets. Third-party libraries, fonts, and materials remain subject to their respective licenses and terms.
+
+<p align="center">
+  <sub>Designed & built by <a href="https://itsmefsw-portfolio.ai.studio/"><strong>Ferry Surya Windy</strong></a> · @itsmefsw</sub>
+</p>
