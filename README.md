@@ -99,7 +99,7 @@ The official **itsmefsw Adaptive Icon Pack v2** is organized under `assets/brand
 - [Browse the pack structure and asset guide](./assets/brand/launcher-pack/README.md)
 - [Original full launcher SVG](./public/assets/brand/ic_launcher_full.svg)
 
-The pack includes Android density-specific launcher resources, adaptive and monochrome vectors, Material You theme variants (including Ocean tones), store and web icons, custom launcher variants, master exports, and visual previews. The README banner uses the original launcher artwork with its proportions and brand colors preserved; only its placement and display sizing are adjusted for the banner.
+The pack includes Android density-specific launcher resources, adaptive and monochrome vectors, Material You theme variants (including Ocean tones), store and web icons, custom launcher variants, master exports, and visual previews. The README banner isolates only the original F brand mark from the official launcher artwork. Its four original vector paths, proportions, and gradient colors are preserved; the launcher tile and inner backdrop are omitted so the mark sits on a transparent background.
 
 ## ⌘ Run locally
 
