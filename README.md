@@ -64,7 +64,7 @@ The experience is built around **Android 17 Material You / Material 3 Expressive
 | **Experience** | Professional history, exchange partnerships, education, and certifications |
 | **Events & AMA** | Event archive, official posters, and embedded YouTube content |
 | **Skills & Education** | Three skill groups covering Web3, app development, and IT foundations |
-| **App Builder** | Featured application work, including [WargaKITA-17](https://github.com/itsmeferry/WargaKITA-17) |
+| **App Builder** | Featured application work: [WargaKITA-17](https://github.com/itsmeferry/WargaKITA-17), NawakAi, Nashira, [CHVerse Drops](https://github.com/itsmeferry/CHVerse-Drops), Pintar Verse (formerly Arena SUKMA4C), and AIVYRA |
 | **Contact** | Direct Email, WhatsApp, and Telegram contact options |
 
 ## ◈ Tech stack
