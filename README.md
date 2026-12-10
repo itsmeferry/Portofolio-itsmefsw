@@ -91,6 +91,16 @@ The experience is built around **Android 17 Material You / Material 3 Expressive
 | AI integration | Google GenAI SDK |
 | Typography | Outfit, Plus Jakarta Sans, JetBrains Mono |
 
+## ◈ Brand assets & launcher icon pack
+
+The official **itsmefsw Adaptive Icon Pack v2** is organized under `assets/brand/launcher-pack/`.
+
+- [Download the complete launcher pack (ZIP)](./assets/brand/launcher-pack/Portofolio-itsmefsw-Adaptive-Icon-Pack-v2.zip)
+- [Browse the pack structure and asset guide](./assets/brand/launcher-pack/README.md)
+- [Original full launcher SVG](./public/assets/brand/ic_launcher_full.svg)
+
+The pack includes Android density-specific launcher resources, adaptive and monochrome vectors, Material You theme variants (including Ocean tones), store and web icons, custom launcher variants, master exports, and visual previews. The README banner uses the original launcher artwork with its proportions and brand colors preserved; only its placement and display sizing are adjusted for the banner.
+
 ## ⌘ Run locally
 
 ### Requirements
